@@ -1,0 +1,49 @@
+<!docType html>
+<html lang="en-us">
+
+<head>
+    <meta charset="utf-8">
+    <title>Kid's Math Quiz</title>
+    <script>
+        function mathCheck() {
+            let firstNumber = parseFloat(document.getElementById("First Number").value);
+            let operator = document.getElementById("Operator").value;
+            let secondNumber = parseFloat(document.getElementById("Second Number").value);
+            let answer = parseFloat(document.getElementById("Answer").value);
+            let result;
+            let message;
+            switch (operator) {
+                case "+":
+                    result = firstNumber + secondNumber;
+                    break;
+                case "-":
+                    result = firstNumber - secondNumber;
+                    break;
+                case "*":
+                    result = firstNumber * secondNumber;
+                    break;
+                case "/":
+                    result = firstNumber / secondNumber;
+                    break;
+            }
+            if (result == answer) {
+                message = "Correct! Try another, it's fun!"
+            }
+            else {
+                message = "I'm sorry, but that's wrong. Please try again!"
+            }
+            document.getElementById("Results").innerHTML = message;
+        }
+    </script>
+</head>
+
+<body>
+    Enter a number: <input type="text" id="First Number"><br>
+    Enter an arithmatic operator: <input type="text" id="Operator"><br>
+    Enter another number: <input type="text" id="Second Number"><br>
+    Enter the answer to this math problem: <input type="text" id="Answer"><br>
+    <button type="button" onclick="mathCheck()">Is this correct?</button>
+    <div id="Results"></div>
+</body>
+
+</html>

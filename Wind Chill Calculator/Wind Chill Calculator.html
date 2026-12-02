@@ -1,0 +1,29 @@
+<!docType html>
+<html lang="en-us">
+
+<head>
+    <meta charset="utf-8">
+    <title>Wind Chill Calculator</title>
+    <script>
+        function doInputOutput() {
+            let tempF = parseInt(document.getElementById('Temp').value);
+            let windS = parseInt(document.getElementById('Wind').value);
+            let result = windChill(tempF, windS);
+            document.getElementById('output').innerHTML = result.toFixed(1);
+        }
+        function windChill(tempF, windS) {
+            return 35.74 + 0.6215 * tempF - 35.75 * Math.pow(windS, 0.16) + 0.4275 * tempF * Math.pow(windS, 0.16);
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Wind Chill Calculator</h1>
+    <p>Please enter your current Temperature and Wind Speed.</p>
+    Temperature:<input type="text" id="Temp"><br>
+    Wind Speed: <input type="text" id="Wind"><br>
+    <button type="button" onclick="doInputOutput()">Wind Chill</button>
+    <div id="output"></div>
+</body>
+
+</html>

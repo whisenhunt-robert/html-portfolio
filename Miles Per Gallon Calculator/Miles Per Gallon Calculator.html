@@ -1,0 +1,31 @@
+<!docType html>
+<html lang="en-us">
+
+<head>
+    <meta charset="utf-8">
+    <title>MGP Calculator</title>
+    <script>
+        function calculateMPG() {
+            let begindo, enddo, gallonsUsed, miles, mpg;
+            begindo = parseFloat(document.getElementById("begindo").value);
+            enddo = parseFloat(document.getElementById("enddo").value);
+            gallonsUsed = parseFloat(document.getElementById("gallonsUsed").value);
+            miles = enddo - begindo;
+            mpg = miles / gallonsUsed;
+            document.getElementById("milesPerGallon").innerHTML = mpg.toFixed(1);
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Miles Per Gallon Calculator</h1>
+    Please enter your beginning odometer reading:<input id="begindo" type="number"><br>
+    Please enter your ending odometer reading:<input id="enddo" type="number"><br>
+    Please enter the amount of gallons of gas you used:<input id="gallonsUsed" type="number"><br>
+    <br>
+    <button type="button" onclick="calculateMPG()">Calculate MPG</button><br>
+    <br>
+    Total Miles Per Gallon:<div id="milesPerGallon"></div>
+</body>
+
+</html>
